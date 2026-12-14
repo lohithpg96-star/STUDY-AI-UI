@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate AI — Your Personal Learning Companion</title>
+  <meta name="description" content="Your Personal Learning Companion — an AI-powered student learning platform with an AI study assistant, smart notes generator, quiz generator, study planner, Pomodoro timer, and CGPA calculator." />
+  <meta property="og:title" content="StudyMate AI — Your Personal Learning Companion" />
+  <meta property="og:description" content="Study efficiently with AI-assisted explanations, structured revision notes, adaptive quizzes, task planning, Pomodoro sessions, and GPA tracking." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Typography: Plus Jakarta Sans (Display/UI), DM Sans (Body), JetBrains Mono (Tabular Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Separate CSS3 Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       1. LANDING PAGE VIEW
+       ===================================================================== -->
+  <div id="landing-view" class="landing-view">
+    <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand — 4 Links — 1 Primary Action) -->
+    <header class="landing-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="StudyMate AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <path d="M8 7h8" />
+              <path d="M8 11h5" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">StudyMate AI</span>
+        </a>
+
+        <nav class="landing-nav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#about" class="nav-link">About</a>
+          <button type="button" id="open-login-btn" class="nav-link nav-link-btn">Login</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="landing-get-started-nav" class="btn btn-primary">Get Started</button>
+          <button type="button" id="landing-mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="landing-mobile-nav" class="landing-mobile-nav" hidden>
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <button type="button" id="mobile-open-login-btn" class="mobile-nav-link mobile-nav-btn">Login</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="container hero-content">
+          <p class="hero-eyebrow">Built for university coursework and exam preparation</p>
+          <h1 class="hero-title">Your Personal Learning Companion.</h1>
+          <p class="hero-subtitle">
+            Organize weekly study goals, ask clear academic questions, turn dense lecture topics into structured revision notes, and track semester grades in one calm workspace.
+          </p>
+          <div class="hero-cta-group">
+            <button type="button" id="hero-get-started-btn" class="btn btn-primary btn-lg">
+              Get Started
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <a href="#features" class="btn btn-ghost btn-lg">Explore Features</a>
+          </div>
+        </div>
+
+        <!-- Interactive Dashboard Preview Window -->
+        <div class="container preview-container">
+          <div class="preview-window" aria-label="StudyMate AI Student Dashboard Preview">
+            <div class="preview-chrome">
+              <div class="preview-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-url">app.studymate.edu / dashboard / overview</div>
+              <button type="button" id="preview-launch-btn" class="preview-launch-link">Open Workspace</button>
+            </div>
+
+            <div class="preview-body">
+              <aside class="preview-sidebar" aria-hidden="true">
+                <div class="preview-brand-mini">StudyMate AI</div>
+                <div class="preview-nav-item active">Overview</div>
+                <div class="preview-nav-item">AI Assistant</div>
+                <div class="preview-nav-item">Notes Generator</div>
+                <div class="preview-nav-item">Quiz Generator</div>
+                <div class="preview-nav-item">Study Planner</div>
+                <div class="preview-nav-item">Pomodoro Timer</div>
+                <div class="preview-nav-item">CGPA Calculator</div>
+              </aside>
+
+              <div class="preview-main">
+                <div class="preview-top-row">
+                  <div>
+                    <div class="preview-greeting">Welcome back, Maya</div>
+                    <div class="preview-meta">Computer Science · Semester 5 · Fall Term</div>
+                  </div>
+                  <div class="preview-meta-right">Weekly Goal: 18.5 / 22 hrs</div>
+                </div>
+
+                <div class="preview-kpi-grid">
+                  <div class="preview-kpi">
+                    <span class="preview-kpi-label">Study Hours</span>
+                    <strong class="preview-kpi-value mono">18.5 hrs</strong>
+                    <span class="preview-kpi-note">+2.4 hrs vs last week</span>
+                  </div>
+                  <div class="preview-kpi">
+                    <span class="preview-kpi-label">Completed</span>
+                    <strong class="preview-kpi-value mono">14</strong>
+                    <span class="preview-kpi-note">Assignments this term</span>
+                  </div>
+                  <div class="preview-kpi">
+                    <span class="preview-kpi-label">Pending Tasks</span>
+                    <strong class="preview-kpi-value mono">4</strong>
+                    <span class="preview-kpi-note">2 due this week</span>
+                  </div>
+                  <div class="preview-kpi">
+                    <span class="preview-kpi-label">Projected GPA</span>
+                    <strong class="preview-kpi-value mono">8.92</strong>
+                    <span class="preview-kpi-note">10.0 credit scale</span>
+                  </div>
+                </div>
+
+                <div class="preview-split">
+                  <div class="preview-panel">
+                    <div class="preview-panel-title">Weekly Study Progress</div>
+                    <div class="preview-bars" aria-hidden="true">
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 58%"></div><span>Mon</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 76%"></div><span>Tue</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 45%"></div><span>Wed</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar active" style="height: 92%"></div><span>Thu</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 68%"></div><span>Fri</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 82%"></div><span>Sat</span></div>
+                      <div class="preview-bar-col"><div class="preview-bar" style="height: 52%"></div><span>Sun</span></div>
+                    </div>
+                  </div>
+
+                  <div class="preview-panel">
+                    <div class="preview-panel-title">Upcoming Deadlines</div>
+                    <ul class="preview-deadline-list">
+                      <li>
+                        <span class="preview-task-name">Graph Traversal Lab Report</span>
+                        <span class="preview-task-sub">Data Structures · Tomorrow</span>
+                      </li>
+                      <li>
+                        <span class="preview-task-name">3NF Normalization Problem Set</span>
+                        <span class="preview-task-sub">DBMS · In 3 days</span>
+                      </li>
+                      <li>
+                        <span class="preview-task-name">CPU Scheduling Comparison</span>
+                        <span class="preview-task-sub">Operating Systems · In 5 days</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Overview Section -->
+      <section id="features" class="features-section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="section-kicker">Core Study Toolkit</p>
+            <h2 class="section-heading">Six focused tools built around how students actually revise.</h2>
+            <p class="section-desc">
+              Every module shares your subjects and progress without distracting clutter—helping you move seamlessly from understanding a lecture to acing the exam.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3 class="feature-title">AI Study Assistant</h3>
+              <p class="feature-text">Ask subject-specific questions and switch between plain explanations, worked examples, and concise exam summaries.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Smart Notes Generator</h3>
+              <p class="feature-text">Enter any course topic to produce structured short notes, important takeaways, key definitions, and worked examples ready to copy.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 11 12 14 22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Adaptive Quiz Generator</h3>
+              <p class="feature-text">Test retention across Easy, Medium, and Hard difficulty levels with instant grading, answer keys, and clear explanations.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Study Planner</h3>
+              <p class="feature-text">Schedule assignments by subject and deadline, filter pending versus completed work, and save everything automatically in your browser.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <h3 class="feature-title">Pomodoro Focus Timer</h3>
+              <p class="feature-text">Stay consistent with structured 25-minute focus blocks and 5-minute breaks that log directly into your weekly study hours.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <line x1="8" y1="6" x2="16" y2="6" />
+                  <line x1="8" y1="12" x2="10" y2="12" />
+                  <line x1="14" y1="12" x2="16" y2="12" />
+                  <line x1="8" y1="16" x2="10" y2="16" />
+                  <line x1="14" y1="16" x2="16" y2="16" />
+                </svg>
+              </div>
+              <h3 class="feature-title">CGPA Calculator</h3>
+              <p class="feature-text">Compute semester GPA and cumulative CGPA across 10-point or 4-point credit scales with immediate academic standing feedback.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section">
+        <div class="container about-grid">
+          <div class="about-media">
+            <img
+              src="/src/assets/images/editorial_study_workspace_1797270217811.jpg"
+              alt="Clean university study desk with handwritten notebook and hardcover textbook in natural morning light"
+              referrerpolicy="no-referrer"
+              class="about-image"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="image-fallback" style="display: none;">
+              <span>StudyMate AI Academic Workspace</span>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="section-kicker">About StudyMate AI</p>
+            <h2 class="section-heading">Designed for focused learning, not tab overload.</h2>
+            <p class="about-paragraph">
+              College students often juggle scattered PDFs, sticky notes, separate timers, and spreadsheet grade calculators. StudyMate AI brings essential academic workflows into a single fast, distraction-free interface.
+            </p>
+            <p class="about-paragraph">
+              Built with clean web standards and responsive layouts, it works equally well on a lecture-hall laptop, tablet, or smartphone—keeping your study planner, notes, and focus history saved locally on your device.
+            </p>
+
+            <div class="about-metrics">
+              <div class="about-metric">
+                <strong class="mono">6 Tools</strong>
+                <span>Unified in one student dashboard</span>
+              </div>
+              <div class="about-metric">
+                <strong class="mono">25 / 5 min</strong>
+                <span>Built-in Pomodoro focus cadence</span>
+              </div>
+              <div class="about-metric">
+                <strong class="mono">100% Local</strong>
+                <span>Tasks &amp; settings saved automatically</span>
+              </div>
+            </div>
+
+            <div class="about-cta">
+              <button type="button" id="about-get-started-btn" class="btn btn-primary">Launch Student Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Minimal Footer -->
+    <footer class="landing-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-wordmark">StudyMate AI</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="footer-note">Student Learning Workspace</span>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <button type="button" id="footer-launch-btn" class="footer-link-btn">Dashboard</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       2. STUDENT DASHBOARD APPLICATION VIEW
+       ===================================================================== -->
+  <div id="dashboard-view" class="dashboard-view" hidden>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <button type="button" id="back-to-landing-btn" class="brand-link brand-btn" title="Return to StudyMate AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <path d="M8 7h8" />
+              <path d="M8 11h5" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">StudyMate AI</span>
+        </button>
+        <button type="button" id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-item active" data-section="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="assistant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>AI Assistant</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Notes Generator</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="quiz">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 11 12 14 22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Quiz Generator</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="planner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Study Planner</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="pomodoro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>Pomodoro Timer</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-section="cgpa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="12" x2="10" y2="12" />
+            <line x1="14" y1="12" x2="16" y2="12" />
+            <line x1="8" y1="16" x2="10" y2="16" />
+            <line x1="14" y1="16" x2="16" y2="16" />
+          </svg>
+          <span>CGPA Calculator</span>
+        </button>
+
+        <div class="sidebar-divider" aria-hidden="true"></div>
+
+        <button type="button" class="sidebar-item" data-section="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Student Profile Footer -->
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-profile-btn" class="profile-summary-btn" title="Edit student profile">
+          <img
+            src="/src/assets/images/avatar_student_profile_1797270215045.jpg"
+            alt="Student profile portrait"
+            referrerpolicy="no-referrer"
+            class="avatar-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="avatar-fallback" style="display: none;" id="sidebar-avatar-initials">MB</span>
+          <span class="profile-summary-text">
+            <strong id="sidebar-user-name">Maya Brooks</strong>
+            <span id="sidebar-user-meta">B.S. Computer Science · Sem 5</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-shell">
+      <!-- Top Workspace Bar -->
+      <header class="workspace-header">
+        <div class="workspace-header-left">
+          <button type="button" id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open sidebar navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="breadcrumb-wrap">
+            <span class="breadcrumb-root">Workspace</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <h1 id="workspace-page-title" class="workspace-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="workspace-header-right">
+          <!-- Global Search -->
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="Search tasks, subjects, tools..."
+              autocomplete="off"
+              aria-label="Search tasks, subjects, and tools"
+            />
+            <div id="search-results-dropdown" class="search-dropdown" hidden></div>
+          </div>
+
+          <!-- Notifications Popover Trigger -->
+          <div class="popover-anchor">
+            <button type="button" id="notifications-btn" class="icon-btn" aria-label="Notifications" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="notifications-count" class="notif-count mono" hidden>0</span>
+            </button>
+            <div id="notifications-panel" class="popover-panel" hidden>
+              <div class="popover-header">
+                <strong>Notifications</strong>
+                <button type="button" id="mark-all-read-btn" class="text-btn">Mark all read</button>
+              </div>
+              <ul id="notifications-list" class="notifications-list"></ul>
+            </div>
+          </div>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle light or dark theme">
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+
+          <!-- User Avatar Shortcut -->
+          <button type="button" id="header-profile-btn" class="header-avatar-btn" aria-label="Open profile settings" title="Profile & Settings">
+            <img
+              src="/src/assets/images/avatar_student_profile_1797270215045.jpg"
+              alt="Student avatar"
+              referrerpolicy="no-referrer"
+              class="avatar-img-sm"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="avatar-fallback-sm" style="display: none;" id="header-avatar-initials">MB</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Dashboard Content -->
+      <main class="workspace-main">
+        <!-- ===============================================================
+             SECTION 1: OVERVIEW
+             =============================================================== -->
+        <section id="section-overview" class="dashboard-section active" aria-label="Dashboard Overview">
+          <div class="welcome-row">
+            <div>
+              <h2 id="overview-greeting" class="page-heading">Good morning, Maya</h2>
+              <p id="overview-subtitle" class="page-subheading">B.S. Computer Science · Semester 5 · Stay steady on this week's revision targets.</p>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-secondary" data-jump="pomodoro">Start Focus Timer</button>
+              <button type="button" class="btn btn-primary" data-jump="assistant">Ask AI Assistant</button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Stat Strip -->
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <span class="kpi-label">Total Study Hours</span>
+              <strong id="kpi-study-hours" class="kpi-value mono">18.5 hrs</strong>
+              <span id="kpi-study-sub" class="kpi-meta">Target: 22 hrs this week</span>
+            </article>
+            <article class="card kpi-card">
+              <span class="kpi-label">Completed Assignments</span>
+              <strong id="kpi-completed-tasks" class="kpi-value mono">0</strong>
+              <span class="kpi-meta">Synced with Study Planner</span>
+            </article>
+            <article class="card kpi-card">
+              <span class="kpi-label">Pending Tasks</span>
+              <strong id="kpi-pending-tasks" class="kpi-value mono">0</strong>
+              <span id="kpi-pending-sub" class="kpi-meta">Active deadlines ahead</span>
+            </article>
+            <article class="card kpi-card">
+              <span class="kpi-label">Semester GPA</span>
+              <strong id="kpi-semester-gpa" class="kpi-value mono">8.92</strong>
+              <span id="kpi-gpa-scale" class="kpi-meta">10.0 scale · Calculated live</span>
+            </article>
+          </div>
+
+          <!-- Weekly Progress + Upcoming Deadlines -->
+          <div class="overview-two-col">
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Weekly Study Progress</h3>
+                  <p class="panel-subtitle">Logged hours across Monday to Sunday</p>
+                </div>
+                <span id="weekly-progress-pct" class="mono panel-stat-text">84% of goal</span>
+              </div>
+              <div id="weekly-chart" class="weekly-chart" role="img" aria-label="Weekly study hours bar chart"></div>
+            </article>
+
+            <article class="card panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Upcoming Deadlines</h3>
+                  <p class="panel-subtitle">Next scheduled tasks from Study Planner</p>
+                </div>
+                <button type="button" class="text-btn" data-jump="planner">View all</button>
+              </div>
+              <ul id="overview-deadlines-list" class="deadlines-list"></ul>
+            </article>
+          </div>
+
+          <!-- Recently Studied Subjects -->
+          <article class="card panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Recently Studied Subjects</h3>
+                <p class="panel-subtitle">Jump directly into revision notes or practice quizzes</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Recent Topic</th>
+                    <th>Last Studied</th>
+                    <th>Progress</th>
+                    <th class="text-right">Quick Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-subjects-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 2: AI STUDY ASSISTANT
+             =============================================================== -->
+        <section id="section-assistant" class="dashboard-section" aria-label="AI Study Assistant" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">AI Study Assistant</h2>
+              <p class="page-subheading">Ask course questions, request plain-language explanations, worked examples, or quick revision summaries.</p>
+            </div>
+            <div class="section-header-actions">
+              <span id="ai-mode-status-chat" class="mode-status-text">Checking AI connection...</span>
+              <button type="button" id="clear-chat-btn" class="btn btn-secondary btn-sm">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="card chat-workspace">
+            <!-- Response Style Controls -->
+            <div class="chat-toolbar">
+              <span class="toolbar-label">Response style:</span>
+              <div class="segmented-control" role="group" aria-label="AI Response Style">
+                <button type="button" class="segment-btn active" data-chat-style="general">Standard Answer</button>
+                <button type="button" class="segment-btn" data-chat-style="simple">Simple Explanation</button>
+                <button type="button" class="segment-btn" data-chat-style="examples">With Examples</button>
+                <button type="button" class="segment-btn" data-chat-style="summary">Exam Summary</button>
+              </div>
+            </div>
+
+            <!-- Message Feed -->
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+            <!-- Starter Prompts -->
+            <div class="chat-suggestions" aria-label="Sample study prompts">
+              <button type="button" class="suggestion-btn" data-prompt="Explain binary search trees in simple terms with a small insertion example.">Binary Search Trees</button>
+              <button type="button" class="suggestion-btn" data-prompt="Compare 1NF, 2NF, and 3NF database normalization with a clear table example.">DBMS Normalization</button>
+              <button type="button" class="suggestion-btn" data-prompt="Summarize how CPU round-robin scheduling works and when time quantum matters.">Round-Robin Scheduling</button>
+              <button type="button" class="suggestion-btn" data-prompt="Give me a quick exam summary of eigenvalues and eigenvectors with a 2x2 example.">Eigenvalues &amp; Vectors</button>
+            </div>
+
+            <!-- Input Composer -->
+            <form id="chat-form" class="chat-composer">
+              <label for="chat-input" class="sr-only">Enter your academic question</label>
+              <input
+                type="text"
+                id="chat-input"
+                class="input chat-input"
+                placeholder="Ask any academic question (e.g., How does Dijkstra's algorithm find shortest paths?)"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 3: SMART NOTES GENERATOR
+             =============================================================== -->
+        <section id="section-notes" class="dashboard-section" aria-label="Smart Notes Generator" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">Smart Notes Generator</h2>
+              <p class="page-subheading">Turn any subject or lecture topic into structured short notes, key definitions, and worked examples.</p>
+            </div>
+            <span id="ai-mode-status-notes" class="mode-status-text">Checking AI connection...</span>
+          </div>
+
+          <div class="notes-layout">
+            <!-- Input Form Card -->
+            <form id="notes-form" class="card panel notes-form-card">
+              <h3 class="panel-title">Generate Study Notes</h3>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="notes-subject" class="form-label">Subject</label>
+                  <select id="notes-subject" class="input">
+                    <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                    <option value="Operating Systems">Operating Systems</option>
+                    <option value="Database Management Systems">Database Management Systems</option>
+                    <option value="Linear Algebra">Linear Algebra</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                    <option value="Physics & Mechanics">Physics &amp; Mechanics</option>
+                    <option value="General Studies">General Studies</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="notes-topic" class="form-label">Topic or Concept</label>
+                  <input type="text" id="notes-topic" class="input" placeholder="e.g., Binary Search Trees, Deadlocks, Normalization" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="notes-depth" class="form-label">Note Format</label>
+                  <select id="notes-depth" class="input">
+                    <option value="concise">Concise Revision</option>
+                    <option value="detailed">Detailed Study Guide</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="notes-quick-topics">
+                <span class="toolbar-label">Popular topics:</span>
+                <button type="button" class="text-btn quick-topic-btn" data-subject="Data Structures & Algorithms" data-topic="Binary Search Trees">Binary Search Trees</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="text-btn quick-topic-btn" data-subject="Operating Systems" data-topic="Process Deadlocks">Process Deadlocks</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="text-btn quick-topic-btn" data-subject="Database Management Systems" data-topic="Database Normalization">Database Normalization</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="text-btn quick-topic-btn" data-subject="Computer Networks" data-topic="TCP vs UDP Protocol">TCP vs UDP</button>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="generate-notes-btn" class="btn btn-primary">Generate Notes</button>
+              </div>
+            </form>
+
+            <!-- Generated Notes Display -->
+            <div class="notes-result-grid">
+              <article class="card panel notes-output-card">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="notes-output-title" class="panel-title">Generated Study Sheet</h3>
+                    <p id="notes-output-meta" class="panel-subtitle">Enter a topic above and click Generate Notes.</p>
+                  </div>
+                  <div class="panel-header-actions">
+                    <button type="button" id="copy-notes-btn" class="btn btn-secondary btn-sm" disabled>Copy Notes</button>
+                    <button type="button" id="save-notes-btn" class="btn btn-primary btn-sm" disabled>Save Note</button>
+                  </div>
+                </div>
+                <div id="notes-output-body" class="notes-output-body">
+                  <div class="empty-state">
+                    <p>Your structured notes—overview, important points, key definitions, and worked examples—will appear here.</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Saved Notes Sidebar List -->
+              <aside class="card panel saved-notes-card">
+                <div class="panel-header">
+                  <h3 class="panel-title">Saved Notes</h3>
+                  <span id="saved-notes-count" class="mono panel-stat-text">0 saved</span>
+                </div>
+                <ul id="saved-notes-list" class="saved-notes-list"></ul>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 4: QUIZ GENERATOR
+             =============================================================== -->
+        <section id="section-quiz" class="dashboard-section" aria-label="Quiz Generator" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">Quiz Generator</h2>
+              <p class="page-subheading">Practice with multiple-choice questions, submit your answers, and review explanations.</p>
+            </div>
+            <span id="ai-mode-status-quiz" class="mode-status-text">Checking AI connection...</span>
+          </div>
+
+          <!-- Quiz Setup Form -->
+          <form id="quiz-setup-form" class="card panel">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="quiz-subject" class="form-label">Subject</label>
+                <select id="quiz-subject" class="input">
+                  <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                  <option value="Operating Systems">Operating Systems</option>
+                  <option value="Database Management Systems">Database Management Systems</option>
+                  <option value="Linear Algebra">Linear Algebra</option>
+                  <option value="Web Development">Web Development</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="quiz-difficulty" class="form-label">Difficulty</label>
+                <select id="quiz-difficulty" class="input">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="quiz-topic" class="form-label">Specific Topic (Optional)</label>
+                <input type="text" id="quiz-topic" class="input" placeholder="e.g., Sorting Algorithms, SQL Joins" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="generate-quiz-btn" class="btn btn-primary">Start 5-Question Quiz</button>
+            </div>
+          </form>
+
+          <!-- Active Quiz & Results Container -->
+          <div id="quiz-stage" class="card panel quiz-stage">
+            <div class="empty-state">
+              <p>Select a subject and difficulty above to generate a practice quiz with instant scoring and answer explanations.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 5: STUDY PLANNER
+             =============================================================== -->
+        <section id="section-planner" class="dashboard-section" aria-label="Study Planner" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">Study Planner</h2>
+              <p class="page-subheading">Track coursework, assignments, and revision deadlines. Tasks save automatically in your browser.</p>
+            </div>
+            <span id="planner-summary-text" class="mono panel-stat-text">0 pending · 0 completed</span>
+          </div>
+
+          <!-- Add Task Card -->
+          <form id="planner-form" class="card panel">
+            <h3 class="panel-title">Add Study Task</h3>
+            <div class="planner-form-grid">
+              <div class="form-group">
+                <label for="task-title" class="form-label">Task Description</label>
+                <input type="text" id="task-title" class="input" placeholder="e.g., Complete Graph BFS/DFS implementation lab" required />
+              </div>
+              <div class="form-group">
+                <label for="task-subject" class="form-label">Subject</label>
+                <select id="task-subject" class="input">
+                  <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                  <option value="Operating Systems">Operating Systems</option>
+                  <option value="Database Management Systems">Database Management Systems</option>
+                  <option value="Linear Algebra">Linear Algebra</option>
+                  <option value="Computer Networks">Computer Networks</option>
+                  <option value="Web Development">Web Development</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="task-deadline" class="form-label">Deadline</label>
+                <input type="date" id="task-deadline" class="input" required />
+              </div>
+              <div class="form-group">
+                <label for="task-priority" class="form-label">Priority</label>
+                <select id="task-priority" class="input">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add Task</button>
+            </div>
+          </form>
+
+          <!-- Task Filters & List -->
+          <article class="card panel">
+            <div class="planner-toolbar">
+              <div class="segmented-control" role="tablist" aria-label="Filter tasks by status">
+                <button type="button" class="segment-btn active" data-task-filter="all">All Tasks</button>
+                <button type="button" class="segment-btn" data-task-filter="pending">Pending</button>
+                <button type="button" class="segment-btn" data-task-filter="completed">Completed</button>
+              </div>
+
+              <div class="planner-subject-filter">
+                <label for="planner-subject-select" class="sr-only">Filter by subject</label>
+                <select id="planner-subject-select" class="input input-sm">
+                  <option value="all">All Subjects</option>
+                  <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                  <option value="Operating Systems">Operating Systems</option>
+                  <option value="Database Management Systems">Database Management Systems</option>
+                  <option value="Linear Algebra">Linear Algebra</option>
+                  <option value="Computer Networks">Computer Networks</option>
+                  <option value="Web Development">Web Development</option>
+                </select>
+              </div>
+            </div>
+
+            <ul id="planner-task-list" class="task-list"></ul>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 6: POMODORO TIMER
+             =============================================================== -->
+        <section id="section-pomodoro" class="dashboard-section" aria-label="Pomodoro Focus Timer" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">Pomodoro Focus Timer</h2>
+              <p class="page-subheading">Alternate 25-minute deep study intervals with 5-minute breaks. Finished focus blocks log automatically.</p>
+            </div>
+            <span id="pomodoro-today-count" class="mono panel-stat-text">0 sessions today</span>
+          </div>
+
+          <div class="pomodoro-grid">
+            <article class="card panel pomodoro-main-card">
+              <div class="segmented-control" role="tablist" aria-label="Pomodoro session mode">
+                <button type="button" class="segment-btn active" data-timer-mode="study">Study Session (25m)</button>
+                <button type="button" class="segment-btn" data-timer-mode="shortBreak">Short Break (5m)</button>
+                <button type="button" class="segment-btn" data-timer-mode="longBreak">Long Break (15m)</button>
+              </div>
+
+              <!-- Circular SVG Timer Ring -->
+              <div class="timer-ring-wrapper">
+                <svg class="timer-ring" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+                  <circle class="timer-ring-track" cx="110" cy="110" r="96"></circle>
+                  <circle id="timer-ring-progress" class="timer-ring-fill" cx="110" cy="110" r="96"></circle>
+                </svg>
+                <div class="timer-readout">
+                  <span id="timer-mode-label" class="timer-mode-label">Study Session</span>
+                  <strong id="timer-display" class="timer-digits mono">25:00</strong>
+                  <span id="timer-state-text" class="timer-state-text">Ready to begin</span>
+                </div>
+              </div>
+
+              <!-- End-of-Session Inline Notification Banner -->
+              <div id="timer-complete-banner" class="inline-alert" hidden>
+                <strong id="timer-complete-title">Session complete</strong>
+                <span id="timer-complete-desc">Great work. Take a 5-minute break before starting your next study block.</span>
+              </div>
+
+              <!-- Controls -->
+              <div class="timer-controls">
+                <button type="button" id="timer-start-btn" class="btn btn-primary btn-lg">Start</button>
+                <button type="button" id="timer-pause-btn" class="btn btn-secondary btn-lg" disabled>Pause</button>
+                <button type="button" id="timer-reset-btn" class="btn btn-ghost btn-lg">Reset</button>
+              </div>
+
+              <div class="timer-utility-row">
+                <button type="button" id="timer-skip-btn" class="text-btn">Complete current session now (Demo)</button>
+              </div>
+            </article>
+
+            <!-- Focus Context & Session Log -->
+            <aside class="card panel pomodoro-side-card">
+              <h3 class="panel-title">Current Focus Task</h3>
+              <p class="panel-subtitle">Link a pending task from your Study Planner to keep your session purposeful.</p>
+              <div class="form-group">
+                <label for="pomodoro-task-select" class="form-label">Active Task</label>
+                <select id="pomodoro-task-select" class="input"></select>
+              </div>
+
+              <div class="pomodoro-stats-list">
+                <div class="pomodoro-stat-row">
+                  <span>Completed Focus Sessions</span>
+                  <strong id="pomodoro-stat-sessions" class="mono">0</strong>
+                </div>
+                <div class="pomodoro-stat-row">
+                  <span>Minutes Logged Today</span>
+                  <strong id="pomodoro-stat-minutes" class="mono">0 min</strong>
+                </div>
+                <div class="pomodoro-stat-row">
+                  <span>Next Recommended Interval</span>
+                  <strong id="pomodoro-stat-next">5 min break</strong>
+                </div>
+              </div>
+
+              <div class="pomodoro-guide">
+                <h4 class="sub-heading">How Pomodoro Works</h4>
+                <ol class="guide-list">
+                  <li>Pick one concrete assignment or chapter to work on.</li>
+                  <li>Focus uninterrupted for 25 minutes until the notification sounds.</li>
+                  <li>Take a 5-minute break away from notes before starting the next block.</li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 7: CGPA CALCULATOR
+             =============================================================== -->
+        <section id="section-cgpa" class="dashboard-section" aria-label="CGPA Calculator" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">CGPA Calculator</h2>
+              <p class="page-subheading">Enter subjects, credit hours, and grade points to calculate semester GPA and cumulative CGPA.</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Grading Scale">
+              <button type="button" class="segment-btn active" data-gpa-scale="10">10.0 Scale</button>
+              <button type="button" class="segment-btn" data-gpa-scale="4">4.0 Scale</button>
+            </div>
+          </div>
+
+          <div class="cgpa-layout">
+            <!-- Course Entry Table -->
+            <article class="card panel cgpa-table-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Semester Courses</h3>
+                  <p class="panel-subtitle">Choose a letter grade or type exact grade points directly.</p>
+                </div>
+                <div class="panel-header-actions">
+                  <button type="button" id="load-sample-courses-btn" class="btn btn-ghost btn-sm">Reset Sample</button>
+                  <button type="button" id="add-course-btn" class="btn btn-secondary btn-sm">Add Subject</button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table cgpa-table">
+                  <thead>
+                    <tr>
+                      <th>Subject Name</th>
+                      <th style="width: 110px;">Credits</th>
+                      <th style="width: 145px;">Grade</th>
+                      <th style="width: 120px;">Grade Points</th>
+                      <th style="width: 60px;" class="text-right">Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cgpa-rows-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="cgpa-footer-actions">
+                <button type="button" id="calculate-gpa-btn" class="btn btn-primary">Calculate Semester GPA</button>
+              </div>
+            </article>
+
+            <!-- GPA Results & Cumulative Estimator -->
+            <aside class="cgpa-results-col">
+              <article class="card panel gpa-result-card">
+                <span class="kpi-label">Semester GPA (SGPA)</span>
+                <strong id="sgpa-value" class="gpa-big-value mono">0.00</strong>
+                <p id="sgpa-standing" class="gpa-standing">Add subjects and click Calculate</p>
+
+                <div class="gpa-breakdown">
+                  <div class="gpa-breakdown-row">
+                    <span>Total Credits</span>
+                    <strong id="sgpa-total-credits" class="mono">0</strong>
+                  </div>
+                  <div class="gpa-breakdown-row">
+                    <span>Weighted Grade Points</span>
+                    <strong id="sgpa-weighted-points" class="mono">0.0</strong>
+                  </div>
+                  <div class="gpa-breakdown-row">
+                    <span>Grading Scale</span>
+                    <strong id="sgpa-scale-label" class="mono">10.0 max</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card panel">
+                <h3 class="panel-title">Cumulative CGPA Estimator</h3>
+                <p class="panel-subtitle">Optional: combine previous semesters with your current SGPA.</p>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prev-cgpa" class="form-label">Previous CGPA</label>
+                    <input type="number" id="prev-cgpa" class="input mono" step="0.01" min="0" max="10" placeholder="e.g., 8.65" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prev-credits" class="form-label">Previous Credits</label>
+                    <input type="number" id="prev-credits" class="input mono" step="1" min="0" placeholder="e.g., 84" />
+                  </div>
+                </div>
+                <div class="cumulative-output">
+                  <span>Updated Cumulative CGPA</span>
+                  <strong id="cumulative-cgpa-value" class="mono">—</strong>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 8: SETTINGS
+             =============================================================== -->
+        <section id="section-settings" class="dashboard-section" aria-label="Settings and Profile" hidden>
+          <div class="section-header-bar">
+            <div>
+              <h2 class="page-heading">Settings</h2>
+              <p class="page-subheading">Manage your student profile, appearance theme, AI mode, and saved browser data.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Profile Form -->
+            <form id="profile-settings-form" class="card panel">
+              <div class="profile-edit-header">
+                <img
+                  src="/src/assets/images/avatar_student_profile_1797270215045.jpg"
+                  alt="Student profile portrait"
+                  referrerpolicy="no-referrer"
+                  class="avatar-img-lg"
+                  onerror="this.style.display='none';"
+                />
+                <div>
+                  <h3 class="panel-title">Student Profile</h3>
+                  <p class="panel-subtitle">Displayed across your dashboard greeting and sidebar.</p>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="setting-name" class="form-label">Full Name</label>
+                  <input type="text" id="setting-name" class="input" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-program" class="form-label">Degree / Major</label>
+                  <input type="text" id="setting-program" class="input" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-semester" class="form-label">Current Semester</label>
+                  <input type="text" id="setting-semester" class="input" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-weekly-goal" class="form-label">Weekly Study Goal (Hours)</label>
+                  <input type="number" id="setting-weekly-goal" class="input mono" min="5" max="80" step="1" required />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+
+            <!-- Preferences & Data Management -->
+            <div class="settings-side-stack">
+              <article class="card panel">
+                <h3 class="panel-title">Appearance</h3>
+                <p class="panel-subtitle">Switch between crisp light surfaces and low-glare dark mode.</p>
+                <div class="segmented-control" role="group" aria-label="Theme Preference">
+                  <button type="button" class="segment-btn" data-theme-choice="light">Light Mode</button>
+                  <button type="button" class="segment-btn" data-theme-choice="dark">Dark Mode</button>
+                </div>
+              </article>
+
+              <article class="card panel">
+                <h3 class="panel-title">AI Assistant Mode</h3>
+                <p id="settings-ai-description" class="panel-subtitle">Checking server AI status...</p>
+                <div class="segmented-control" role="group" aria-label="AI Mode Preference">
+                  <button type="button" class="segment-btn" data-ai-mode-choice="auto">Live AI (When Available)</button>
+                  <button type="button" class="segment-btn" data-ai-mode-choice="demo">Demo Mode (Offline)</button>
+                </div>
+              </article>
+
+              <article class="card panel">
+                <h3 class="panel-title">Local Data Storage</h3>
+                <p class="panel-subtitle">Your tasks, saved notes, courses, and focus sessions are stored in browser localStorage.</p>
+                <div class="data-actions-row">
+                  <button type="button" id="reset-sample-data-btn" class="btn btn-secondary">Restore Sample Data</button>
+                  <button type="button" id="clear-all-data-btn" class="btn btn-danger-ghost">Clear Saved Tasks</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. LOGIN MODAL (Accessible from Landing Page Login link)
+       ===================================================================== -->
+  <div id="login-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="login-modal-title" class="panel-title">Sign in to StudyMate AI</h2>
+          <p class="panel-subtitle">Personalize your student workspace or continue with sample data.</p>
+        </div>
+        <button type="button" id="close-login-modal-btn" class="icon-btn" aria-label="Close sign in dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="login-form" class="modal-form">
+        <div class="form-group">
+          <label for="login-name" class="form-label">Student Name</label>
+          <input type="text" id="login-name" class="input" placeholder="Maya Brooks" value="Maya Brooks" required />
+        </div>
+        <div class="form-group">
+          <label for="login-email" class="form-label">University Email</label>
+          <input type="email" id="login-email" class="input" placeholder="maya.brooks@university.edu" value="maya.brooks@university.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="login-program" class="form-label">Course / Major</label>
+          <input type="text" id="login-program" class="input" placeholder="B.S. Computer Science" value="B.S. Computer Science" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="login-demo-btn" class="btn btn-secondary">Continue as Demo Student</button>
+          <button type="submit" class="btn btn-primary">Enter Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. CONFIRMATION MODAL (In-App Replacement for window.confirm)
+       ===================================================================== -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-card-sm">
+      <h2 id="confirm-modal-title" class="panel-title">Confirm Action</h2>
+      <p id="confirm-modal-message" class="panel-subtitle" style="margin-top: 8px;"></p>
+      <div class="modal-actions" style="margin-top: 20px;">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Separate Vanilla JavaScript Application Entry (ES Modules) -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

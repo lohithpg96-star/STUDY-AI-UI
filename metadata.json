@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate AI",
+  "description": "Your Personal Learning Companion — an AI-powered student learning platform with an AI study assistant, smart notes generator, quiz generator, study planner, Pomodoro timer, and CGPA calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
